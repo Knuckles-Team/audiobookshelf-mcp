@@ -19,13 +19,14 @@ from __future__ import annotations
 
 import hashlib
 import logging
+from pathlib import Path
 from typing import Any
 
 from scion_sdk.ingest import (
     ChangeSet,
+    ContractSource,
     Document,
     Entity,
-    IngestBinding,
     IngestError,
     IngestUnavailableError,
     KnowledgeIngest,
@@ -37,10 +38,18 @@ from scion_sdk.ingest import (
 
 logger = logging.getLogger("audiobookshelf_mcp.kg")
 
+#: The local declaration the engine must have accepted: the connector's mappings.
+_DECLARATION = Path(__file__).parent / "ontology" / "mappings" / "source.yaml"
+
+#: The contract every binding of this connector runs under; its digest is the
+#: SHA-256 of the shipped mapping declaration, so a changed declaration is
+#: refused (``contract_not_accepted``) until the engine accepts the new one.
+CONTRACT = ContractSource(digest=hashlib.sha256(_DECLARATION.read_bytes()).hexdigest())
+
 _SOURCE = "audiobookshelf-mcp"
 _DOMAIN = "audiobookshelf"
 
-_BINDING = IngestBinding(connector=_SOURCE, stream=_DOMAIN)
+_BINDING = CONTRACT.bind(_SOURCE, _DOMAIN)
 
 _ENTITY_RESERVED_KEYS = frozenset({"id", "node_type"})
 _RELATIONSHIP_RESERVED_KEYS = frozenset({"source", "target", "relationship"})
@@ -207,7 +216,7 @@ def store_media(
         data=data, mime_type=mime_type, name=name or "", properties=extra or {}
     )
     change_set = ChangeSet(media=(asset,))
-    binding = IngestBinding(connector=_SOURCE, stream=_DOMAIN, media_type=media_type)
+    binding = CONTRACT.bind(_SOURCE, _DOMAIN, media_type=media_type)
     try:
         ingest_changes(binding, change_set)
     except (IngestError, IngestUnavailableError) as exc:
