@@ -1,5 +1,7 @@
 # CONN-AUDIOBOOKSHELF-MCP-COMPETENCY-OPERATIONS — User listening progress
 
+Part: conn.media.audiobookshelf-mcp — audiobookshelf-mcp
+
 Owner: audiobookshelf-mcp. Cross-repo IDs: MEDULLA-MEDIA-VOCAB-R022.
 
 ## Purpose and user stories
