@@ -60,7 +60,7 @@ def store_cover(
             name=name or owner_id,
             extra=meta,
         )
-    except Exception as e:  # noqa: BLE001 — engine/store failure is non-fatal
+    except Exception as e:  # engine/store failure is non-fatal
         logger.warning("KG media ingest: store_media failed: %s", e)
         return None
     if stored is None:
@@ -104,7 +104,7 @@ def fetch_and_store_item_cover(
         resp.raise_for_status()
         data = resp.content
         mime = resp.headers.get("Content-Type", "image/jpeg").split(";")[0]
-    except Exception as e:  # noqa: BLE001 — cover fetch is best-effort
+    except Exception as e:  # cover fetch is best-effort
         logger.debug("KG media ingest: cover fetch failed for %s: %s", item_id, e)
         return None
     return store_cover(

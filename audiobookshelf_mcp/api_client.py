@@ -1,7 +1,50 @@
 #!/usr/bin/python
 """Facade re-export of the modular api/ sub-package (backward compatibility)."""
 
-from .api import *  # noqa: F401,F403
-from .api import __all__ as _api_all
+from .api import (
+    ApiClientAuthors,
+    ApiClientBackups,
+    ApiClientBase,
+    ApiClientCollections,
+    ApiClientEmail,
+    ApiClientFilesystem,
+    ApiClientItems,
+    ApiClientLibraries,
+    ApiClientLibrariesExtra,
+    ApiClientMe,
+    ApiClientMetadata,
+    ApiClientNotification,
+    ApiClientPlaylists,
+    ApiClientPodcasts,
+    ApiClientSearch,
+    ApiClientSeries,
+    ApiClientServer,
+    ApiClientSessions,
+    ApiClientSystem,
+    ApiClientTools,
+    ApiClientUsers,
+)
 
-__all__ = list(_api_all)
+__all__ = [
+    "ApiClientBase",
+    "ApiClientSystem",
+    "ApiClientLibraries",
+    "ApiClientLibrariesExtra",
+    "ApiClientItems",
+    "ApiClientMe",
+    "ApiClientUsers",
+    "ApiClientSessions",
+    "ApiClientCollections",
+    "ApiClientPlaylists",
+    "ApiClientBackups",
+    "ApiClientFilesystem",
+    "ApiClientSearch",
+    "ApiClientTools",
+    "ApiClientServer",
+    "ApiClientMetadata",
+    "ApiClientAuthors",
+    "ApiClientSeries",
+    "ApiClientPodcasts",
+    "ApiClientEmail",
+    "ApiClientNotification",
+]
