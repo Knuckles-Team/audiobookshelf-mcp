@@ -228,7 +228,7 @@ def store_media(
         asset_id = asset.id or f"blob:{digest}"
 
     stored = _StoredAsset()
-    stored.digest = digest  # type: ignore[attr-defined]
+    stored.digest = digest
     return stored
 
 
