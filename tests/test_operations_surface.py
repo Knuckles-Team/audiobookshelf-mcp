@@ -2,6 +2,8 @@
 
 import inspect
 
+import pytest
+
 from audiobookshelf_mcp.api import ApiClientSystem
 
 
@@ -13,6 +15,7 @@ def _public_methods():
     }
 
 
+@pytest.mark.spec("CONN-AUDIOBOOKSHELF-MCP-COMPETENCY-OPERATIONS-R001")
 def test_media_progress_tools_are_served():
     methods = _public_methods()
     for name in (
