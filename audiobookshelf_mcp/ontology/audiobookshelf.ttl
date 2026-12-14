@@ -101,3 +101,17 @@
     riding the shared :MediaAsset store, federated into the scion-sdk knowledge-graph hub.""" .
 
 <https://knuckles-team.github.io/ontology/connector/audiobookshelf#Library> rdfs:subClassOf <https://knuckles-team.github.io/ontology/core#Collection> .
+
+:LinkKey a owl:Class ;
+    rdfs:label "link key" ;
+    rdfs:comment "The shared key node of a cross-connector join; two records that reach the same key are the same thing." ;
+    rdfs:subClassOf core:Concept .
+
+:hasLinkKey a owl:ObjectProperty ;
+    rdfs:label "has link key" ;
+    rdfs:comment """Links a library :Book to the shared media-item key node of the media-library-link
+contract: the key of its kind, normalized title and published year. Two libraries that hold the
+same item reach the same key node.""" ;
+    rdfs:subPropertyOf core:sameMediaItem ;
+    rdfs:domain core:Book ;
+    rdfs:range :LinkKey .

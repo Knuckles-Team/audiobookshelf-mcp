@@ -12,6 +12,23 @@ from scion_sdk.ingest.live_declaration import source_meta
 
 SOURCES: tuple[Any, ...] = (
     source_meta(
+        tool="audiobookshelf_get_library_items",
+        source_id="audiobookshelf-library-items",
+        record_type="Book",
+        id_field="id",
+        records_path="results",
+        for_each={"source": "audiobookshelf-libraries", "argument": "id"},
+        edges=[
+            {
+                "relationship": "hasLinkKey",
+                "target_field": "mediaLinkKey",
+                "contract": "media-library-link",
+                "role": "peer",
+            },
+        ],
+        server="audiobookshelf-mcp",
+    ),
+    source_meta(
         tool="audiobookshelf_get_libraries",
         source_id="audiobookshelf-libraries",
         record_type="Library",

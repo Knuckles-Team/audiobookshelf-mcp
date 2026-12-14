@@ -1,5 +1,6 @@
 from typing import Any
 
+from ..media_link import with_media_link_keys
 from .api_client_base import ApiClientBase
 
 
@@ -38,8 +39,12 @@ class ApiClientLibraries(ApiClientBase):
 
     def get_library_items(self, id: str, **params: Any) -> dict[str, Any]:
         """Get the items within a library (supports limit/page/sort/filter params)."""
-        return self.request(
-            "GET", self._path("api", "libraries", id, "items"), params=params or None
+        return with_media_link_keys(
+            self.request(
+                "GET",
+                self._path("api", "libraries", id, "items"),
+                params=params or None,
+            )
         )
 
     def get_library_series(self, id: str, **params: Any) -> dict[str, Any]:
