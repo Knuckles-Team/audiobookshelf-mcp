@@ -148,3 +148,27 @@ def test_an_unusable_key_is_refused_for_that_edge_only() -> None:
         "li-2",
         "li-3",
     }
+
+
+def test_the_served_resource_carries_the_contract_edge() -> None:
+    import json
+
+    from fastmcp import Client
+    from scion_sdk.connector import build_server
+
+    _, mcp = build_server("audiobookshelf_mcp", command_args=[])
+
+    async def read() -> Any:
+        async with Client(mcp) as client:
+            return json.loads((await client.read_resource("connector://resources"))[0].text)
+
+    served = asyncio.run(read())
+    source = next(
+        s for s in served["sources"] if s["source_id"] == "audiobookshelf-library-items"
+    )
+    (edge,) = source["edges"]
+    assert (edge["contract"], edge["role"], edge["relationship"]) == (
+        CONTRACT_NAME,
+        "peer",
+        "hasLinkKey",
+    )
