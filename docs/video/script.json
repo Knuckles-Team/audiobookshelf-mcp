@@ -1,0 +1,32 @@
+{
+  "topic": "audiobookshelf-mcp — user listening progress",
+  "voice": "af_heart",
+  "speed": 165,
+  "sentences": [
+    {
+      "beat": "hook",
+      "source": "README.md",
+      "text": "This repository is actively maintained - Contributions are welcome!"
+    },
+    {
+      "beat": "framing",
+      "source": "README.md",
+      "text": "audiobookshelf-mcp serves its domain over MCP as an agent-connector-sdk connector."
+    },
+    {
+      "beat": "tools",
+      "source": "README.md",
+      "text": "Per-tool toggles — enable or disable each tool domain with environment switches."
+    },
+    {
+      "beat": "tools",
+      "source": "README.md",
+      "text": "Each tool is action-routed: pass an action and a JSON params_json payload."
+    },
+    {
+      "beat": "tools",
+      "source": "README.md",
+      "text": "Enterprise-ready — OTEL/Langfuse telemetry and optional Eunomia access governance."
+    }
+  ]
+}
