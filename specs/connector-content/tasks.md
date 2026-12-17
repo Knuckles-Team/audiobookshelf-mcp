@@ -20,3 +20,4 @@ Each task line reads `- [ ] T001 [P] [US1] <ID>-R012.4 description`. Order is pr
 - [ ] T014 [US1] CONN-AUDIOBOOKSHELF-MCP-CONNECTOR-CONTENT-R010 Audiobookshelf operator agent.
 - [ ] T015 [US1] CONN-AUDIOBOOKSHELF-MCP-CONNECTOR-CONTENT-R011 Podcast manager agent.
 - [ ] T016 [US1] CONN-AUDIOBOOKSHELF-MCP-CONNECTOR-CONTENT-R012 Server administrator agent.
+- [ ] T017 [US1] CONN-AUDIOBOOKSHELF-MCP-CONNECTOR-CONTENT-R013 The connector declares what it provides to the core.
