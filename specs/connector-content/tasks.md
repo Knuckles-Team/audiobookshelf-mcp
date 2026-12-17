@@ -6,7 +6,7 @@ Each task line reads `- [ ] T001 [P] [US1] <ID>-R012.4 description`. Order is pr
 
 - [x] T001 [US1] CONN-AUDIOBOOKSHELF-MCP-CONNECTOR-CONTENT-R002 Stop declaring :Author in the shared namespace.
 - [x] T002 [US1] CONN-AUDIOBOOKSHELF-MCP-CONNECTOR-CONTENT-R001 Default content.
-- [x] T003 [US1] CONN-AUDIOBOOKSHELF-MCP-CONNECTOR-CONTENT-R003 Serve the scion-sdk 0.17 line: move the pin, relock, and bind the test.
+- [x] T003 [US1] CONN-AUDIOBOOKSHELF-MCP-CONNECTOR-CONTENT-R003 Run on the scion-sdk the connector declares: bind the installed-version test.
 - [ ] T004 [US1] CONN-AUDIOBOOKSHELF-MCP-CONNECTOR-CONTENT-R004.1 Regenerate the client and the served surface from the pinned upstream OpenAPI spec so the `Authors` group's 8 operations are served; bound test `tests/test_surface_contracts.py::test_tag_group_authors_is_served` (planned).
 - [ ] T005 [US1] CONN-AUDIOBOOKSHELF-MCP-CONNECTOR-CONTENT-R004.2 Regenerate the client and the served surface from the pinned upstream OpenAPI spec so the `Libraries` group's 8 operations are served; bound test `tests/test_surface_contracts.py::test_tag_group_libraries_is_served` (planned).
 - [ ] T006 [US1] CONN-AUDIOBOOKSHELF-MCP-CONNECTOR-CONTENT-R004.3 Regenerate the client and the served surface from the pinned upstream OpenAPI spec so the `Notification` group's 3 operations are served; bound test `tests/test_surface_contracts.py::test_tag_group_notification_is_served` (planned).
