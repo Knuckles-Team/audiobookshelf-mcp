@@ -5,6 +5,12 @@ Governing spec: [spec.md](spec.md).
 | Test ID | Requirement | Proving test | Expected observation |
 |---|---|---|---|
 | T-001 | `CONN-AUDIOBOOKSHELF-MCP-CONNECTOR-CONTENT-R001` | `tests/test_default_content_surfaces.py` | The listings include the packaged skills, ontology and prompts. |
+| T-002 | `CONN-AUDIOBOOKSHELF-MCP-CONNECTOR-CONTENT-R007` | `tests/test_agent_rows.py` | The prompt `audiobookshelf-collection-curator` has exactly one row and the row names only tools the prompt holds. |
+| T-003 | `CONN-AUDIOBOOKSHELF-MCP-CONNECTOR-CONTENT-R008` | `tests/test_agent_rows.py` | The prompt `audiobookshelf-librarian` has exactly one row and the row names only tools the prompt holds. |
+| T-004 | `CONN-AUDIOBOOKSHELF-MCP-CONNECTOR-CONTENT-R009` | `tests/test_agent_rows.py` | The prompt `audiobookshelf-listener-support` has exactly one row and the row names only tools the prompt holds. |
+| T-005 | `CONN-AUDIOBOOKSHELF-MCP-CONNECTOR-CONTENT-R010` | `tests/test_agent_rows.py` | The prompt `audiobookshelf-operator` has exactly one row and the row names only tools the prompt holds. |
+| T-006 | `CONN-AUDIOBOOKSHELF-MCP-CONNECTOR-CONTENT-R011` | `tests/test_agent_rows.py` | The prompt `audiobookshelf-podcast-manager` has exactly one row and the row names only tools the prompt holds. |
+| T-007 | `CONN-AUDIOBOOKSHELF-MCP-CONNECTOR-CONTENT-R012` | `tests/test_agent_rows.py` | The prompt `audiobookshelf-server-administrator` has exactly one row and the row names only tools the prompt holds. |
 
 ## Rows awaiting bound tests
 - `CONN-AUDIOBOOKSHELF-MCP-CONNECTOR-CONTENT-R002`: planned proof `tests/test_ontology_parent_link.py::test_author_is_not_declared_in_the_shared_namespace`. Expected: Loading audiobookshelf.ttl with the core ontology shows no :Author class IRI declared by the connector and writtenBy uses mv:contributor to :Person.. Refusal: A connector ontology declaring :Author in the shared namespace fails the duplicate check.. Also `tests/test_ontology_one_schema.py::test_pack_declares_no_core_owned_term`.

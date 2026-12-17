@@ -55,6 +55,12 @@ The repository pre-commit hooks apply: `ruff-format`, `connector-standard`, `sec
 
 1. `CONN-AUDIOBOOKSHELF-MCP-CONNECTOR-CONTENT-R002`: the `audiobookshelf-mcp` console script (`scion_sdk.cli:serve`) loads `audiobookshelf_mcp:connector` (`audiobookshelf_mcp/__init__.py:15`), whose packaged `audiobookshelf_mcp/ontology/audiobookshelf.ttl` declares `:Author` at line 37 and `writtenBy` at line 53.
 2. `CONN-AUDIOBOOKSHELF-MCP-CONNECTOR-CONTENT-R001`: the `audiobookshelf-mcp` console script (`scion_sdk.cli:serve`) loads the `scion_sdk.connector` entry point `audiobookshelf_mcp:connector` (`audiobookshelf_mcp/__init__.py:15`), which the SDK `build_server` turns into the served MCP server and its resources and prompts.
+3. `CONN-AUDIOBOOKSHELF-MCP-CONNECTOR-CONTENT-R007`: MCP `prompts/list` -> `audiobookshelf_mcp/prompts/audiobookshelf-collection-curator.json` served by the SDK from the package.
+4. `CONN-AUDIOBOOKSHELF-MCP-CONNECTOR-CONTENT-R008`: MCP `prompts/list` -> `audiobookshelf_mcp/prompts/audiobookshelf-librarian.json` served by the SDK from the package.
+5. `CONN-AUDIOBOOKSHELF-MCP-CONNECTOR-CONTENT-R009`: MCP `prompts/list` -> `audiobookshelf_mcp/prompts/audiobookshelf-listener-support.json` served by the SDK from the package.
+6. `CONN-AUDIOBOOKSHELF-MCP-CONNECTOR-CONTENT-R010`: MCP `prompts/list` -> `audiobookshelf_mcp/prompts/audiobookshelf-operator.json` served by the SDK from the package.
+7. `CONN-AUDIOBOOKSHELF-MCP-CONNECTOR-CONTENT-R011`: MCP `prompts/list` -> `audiobookshelf_mcp/prompts/audiobookshelf-podcast-manager.json` served by the SDK from the package.
+8. `CONN-AUDIOBOOKSHELF-MCP-CONNECTOR-CONTENT-R012`: MCP `prompts/list` -> `audiobookshelf_mcp/prompts/audiobookshelf-server-administrator.json` served by the SDK from the package.
 
 ## Cross-repo seams
 

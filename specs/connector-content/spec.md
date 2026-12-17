@@ -36,11 +36,23 @@ The `audiobookshelf-mcp` server serves its packaged skills, prompts and ontology
 
 - **FR-001**: Stop declaring :Author in the shared namespace. Rows: `CONN-AUDIOBOOKSHELF-MCP-CONNECTOR-CONTENT-R002`.
 - **FR-002**: Default content. Rows: `CONN-AUDIOBOOKSHELF-MCP-CONNECTOR-CONTENT-R001`.
+- **FR-003**: Collection curator agent: curate collections and playlists so listeners can find related books. Rows: `CONN-AUDIOBOOKSHELF-MCP-CONNECTOR-CONTENT-R007`.
+- **FR-004**: Librarian agent. Rows: `CONN-AUDIOBOOKSHELF-MCP-CONNECTOR-CONTENT-R008`.
+- **FR-005**: Listener support agent. Rows: `CONN-AUDIOBOOKSHELF-MCP-CONNECTOR-CONTENT-R009`.
+- **FR-006**: Audiobookshelf operator agent. Rows: `CONN-AUDIOBOOKSHELF-MCP-CONNECTOR-CONTENT-R010`.
+- **FR-007**: Podcast manager agent. Rows: `CONN-AUDIOBOOKSHELF-MCP-CONNECTOR-CONTENT-R011`.
+- **FR-008**: Server administrator agent. Rows: `CONN-AUDIOBOOKSHELF-MCP-CONNECTOR-CONTENT-R012`.
 
 ## Success Criteria
 
 - **SC-001**: Stop declaring :Author in the shared namespace. Rows: `CONN-AUDIOBOOKSHELF-MCP-CONNECTOR-CONTENT-R002`.
 - **SC-002**: `resources/list` includes `skill://` and `ontology://`; `prompts/list` includes each packaged prompt. Rows: `CONN-AUDIOBOOKSHELF-MCP-CONNECTOR-CONTENT-R001`.
+- **SC-003**: The prompt `audiobookshelf-collection-curator` is named by exactly one row that states its outcome, tools, changes, approvals and refusals. Rows: `CONN-AUDIOBOOKSHELF-MCP-CONNECTOR-CONTENT-R007`.
+- **SC-004**: The prompt `audiobookshelf-librarian` is named by exactly one row that states its outcome, tools, changes, approvals and refusals. Rows: `CONN-AUDIOBOOKSHELF-MCP-CONNECTOR-CONTENT-R008`.
+- **SC-005**: The prompt `audiobookshelf-listener-support` is named by exactly one row that states its outcome, tools, changes, approvals and refusals. Rows: `CONN-AUDIOBOOKSHELF-MCP-CONNECTOR-CONTENT-R009`.
+- **SC-006**: The prompt `audiobookshelf-operator` is named by exactly one row that states its outcome, tools, changes, approvals and refusals. Rows: `CONN-AUDIOBOOKSHELF-MCP-CONNECTOR-CONTENT-R010`.
+- **SC-007**: The prompt `audiobookshelf-podcast-manager` is named by exactly one row that states its outcome, tools, changes, approvals and refusals. Rows: `CONN-AUDIOBOOKSHELF-MCP-CONNECTOR-CONTENT-R011`.
+- **SC-008**: The prompt `audiobookshelf-server-administrator` is named by exactly one row that states its outcome, tools, changes, approvals and refusals. Rows: `CONN-AUDIOBOOKSHELF-MCP-CONNECTOR-CONTENT-R012`.
 
 ## Assumptions
 
@@ -53,6 +65,12 @@ The `audiobookshelf-mcp` server serves its packaged skills, prompts and ontology
 |---|---|---|---|---|
 | FR-001 | `CONN-AUDIOBOOKSHELF-MCP-CONNECTOR-CONTENT-R002` | [plan.md](plan.md) | T-001 | [test-spec.md](test-spec.md) |
 | FR-002 | `CONN-AUDIOBOOKSHELF-MCP-CONNECTOR-CONTENT-R001` | [plan.md](plan.md) | T-002 | [test-spec.md](test-spec.md) |
+| FR-003 | `CONN-AUDIOBOOKSHELF-MCP-CONNECTOR-CONTENT-R007` | [plan.md](plan.md) | T-002 | [test-spec.md](test-spec.md) |
+| FR-004 | `CONN-AUDIOBOOKSHELF-MCP-CONNECTOR-CONTENT-R008` | [plan.md](plan.md) | T-003 | [test-spec.md](test-spec.md) |
+| FR-005 | `CONN-AUDIOBOOKSHELF-MCP-CONNECTOR-CONTENT-R009` | [plan.md](plan.md) | T-004 | [test-spec.md](test-spec.md) |
+| FR-006 | `CONN-AUDIOBOOKSHELF-MCP-CONNECTOR-CONTENT-R010` | [plan.md](plan.md) | T-005 | [test-spec.md](test-spec.md) |
+| FR-007 | `CONN-AUDIOBOOKSHELF-MCP-CONNECTOR-CONTENT-R011` | [plan.md](plan.md) | T-006 | [test-spec.md](test-spec.md) |
+| FR-008 | `CONN-AUDIOBOOKSHELF-MCP-CONNECTOR-CONTENT-R012` | [plan.md](plan.md) | T-007 | [test-spec.md](test-spec.md) |
 
 ## Cross-connector use cases
 
