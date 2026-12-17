@@ -14,3 +14,4 @@ Each task line reads `- [ ] T001 [P] [US1] <ID>-R012.4 description`. Order is pr
 - [ ] T008 [US1] CONN-AUDIOBOOKSHELF-MCP-CONNECTOR-CONTENT-R004.5 Regenerate the client and the served surface from the pinned upstream OpenAPI spec so the `Series` group's 2 operations are served; bound test `tests/test_surface_contracts.py::test_tag_group_series_is_served` (planned).
 - [x] T009 [US1] CONN-AUDIOBOOKSHELF-MCP-CONNECTOR-CONTENT-R005 Declare the peer edge of the media-library-link contract on the library items source and bind the test.
 - [ ] T010 [US1] CONN-AUDIOBOOKSHELF-MCP-CONNECTOR-CONTENT-R006 Serve the surface through the package aggregator: keep the declaration module as the re-export, keep the served surface byte-identical and bind the differential test.
+- [ ] T011 [US1] CONN-AUDIOBOOKSHELF-MCP-CONNECTOR-CONTENT-R007 The connector declares what it provides to the core.
