@@ -80,7 +80,8 @@
         "audiobookshelf_delete_notification",
         "audiobookshelf_delete_user",
         "audiobookshelf_purge_cache",
-        "audiobookshelf_purge_items_cache"
+        "audiobookshelf_purge_items_cache",
+        "audiobookshelf_send_test_email"
       ],
       "never": [
         "Delete a library item, file, user, backup or session without operator approval.",

@@ -242,7 +242,9 @@
         "audiobookshelf_remove_item_from_continue_listening",
         "audiobookshelf_remove_item_from_playlist",
         "audiobookshelf_remove_library_items_with_issues",
-        "audiobookshelf_remove_series_from_continue_listening"
+        "audiobookshelf_remove_series_from_continue_listening",
+        "audiobookshelf_send_ebook_to_device",
+        "audiobookshelf_send_test_email"
       ],
       "never": [
         "Delete a library item, file, user, backup or session without operator approval.",

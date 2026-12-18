@@ -105,7 +105,8 @@
         "audiobookshelf_delete_library_by_id",
         "audiobookshelf_delete_library_issues",
         "audiobookshelf_delete_tag",
-        "audiobookshelf_remove_library_items_with_issues"
+        "audiobookshelf_remove_library_items_with_issues",
+        "audiobookshelf_send_ebook_to_device"
       ],
       "never": [
         "Delete a library item, file, user, backup or session without operator approval.",
