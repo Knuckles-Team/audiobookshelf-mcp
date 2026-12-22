@@ -1,6 +1,7 @@
 from typing import Any
 
 from .api_client_base import ApiClientBase
+from .effects import reads_on_post
 
 
 class ApiClientFilesystem(ApiClientBase):
@@ -17,6 +18,7 @@ class ApiClientFilesystem(ApiClientBase):
             params={k: v for k, v in {"level": level}.items() if v is not None} or None,
         )
 
+    @reads_on_post
     def check_path_exists(
         self,
         body: dict[str, Any] | None = None,

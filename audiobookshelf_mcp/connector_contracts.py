@@ -3231,3 +3231,11 @@ ROLES = (
         ),
     ),
 )
+
+#: The effect of each read that the server takes as a POST request.
+EFFECTS = {
+    "audiobookshelf_batch_get_items": "read",
+    "audiobookshelf_check_path_exists": "read",
+    "audiobookshelf_get_feeds_from_opml_text": "read",
+    "audiobookshelf_get_podcast_feed": "read",
+}

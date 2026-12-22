@@ -1,6 +1,9 @@
 from typing import Any
 
+from scion_sdk.mcp.destructive import destructive_operation
+
 from .api_client_base import ApiClientBase
+from .effects import reads_on_post
 
 
 class ApiClientItems(ApiClientBase):
@@ -29,6 +32,7 @@ class ApiClientItems(ApiClientBase):
             or None,
         )
 
+    @destructive_operation
     def delete_item(
         self,
         id: str,
@@ -41,6 +45,7 @@ class ApiClientItems(ApiClientBase):
             params={k: v for k, v in {"hard": hard}.items() if v is not None} or None,
         )
 
+    @destructive_operation
     def update_item_media(
         self,
         id: str,
@@ -76,6 +81,7 @@ class ApiClientItems(ApiClientBase):
             or None,
         )
 
+    @destructive_operation
     def upload_item_cover(
         self,
         id: str,
@@ -86,6 +92,7 @@ class ApiClientItems(ApiClientBase):
             "POST", self._path("api", "items", id, "cover"), json=body or {}
         )
 
+    @destructive_operation
     def update_item_cover(
         self,
         id: str,
@@ -96,6 +103,7 @@ class ApiClientItems(ApiClientBase):
             "PATCH", self._path("api", "items", id, "cover"), json=body or {}
         )
 
+    @destructive_operation
     def delete_item_cover(
         self,
         id: str,
@@ -103,6 +111,7 @@ class ApiClientItems(ApiClientBase):
         """Remove a library item's cover."""
         return self.request("DELETE", self._path("api", "items", id, "cover"))
 
+    @destructive_operation
     def match_item(
         self,
         id: str,
@@ -113,6 +122,7 @@ class ApiClientItems(ApiClientBase):
             "POST", self._path("api", "items", id, "match"), json=body or {}
         )
 
+    @destructive_operation
     def scan_item(
         self,
         id: str,
@@ -120,6 +130,7 @@ class ApiClientItems(ApiClientBase):
         """Rescan a library item's files."""
         return self.request("POST", self._path("api", "items", id, "scan"))
 
+    @destructive_operation
     def play_item(
         self,
         id: str,
@@ -130,6 +141,7 @@ class ApiClientItems(ApiClientBase):
             "POST", self._path("api", "items", id, "play"), json=body or {}
         )
 
+    @destructive_operation
     def play_item_episode(
         self,
         id: str,
@@ -149,6 +161,7 @@ class ApiClientItems(ApiClientBase):
         """Get the ffprobe data of a library item file."""
         return self.request("GET", self._path("api", "items", id, "ffprobe", file_id))
 
+    @destructive_operation
     def delete_item_file(
         self,
         id: str,
@@ -157,6 +170,7 @@ class ApiClientItems(ApiClientBase):
         """Delete one file of a library item."""
         return self.request("DELETE", self._path("api", "items", id, "file", file_id))
 
+    @destructive_operation
     def update_item_chapters(
         self,
         id: str,
@@ -174,6 +188,7 @@ class ApiClientItems(ApiClientBase):
         """Get the tone metadata object of a library item."""
         return self.request("GET", self._path("api", "items", id, "tone-object"))
 
+    @destructive_operation
     def batch_delete_items(
         self,
         hard: str | int | bool | None = None,
@@ -187,6 +202,7 @@ class ApiClientItems(ApiClientBase):
             json=body or {},
         )
 
+    @destructive_operation
     def batch_update_items(
         self,
         body: dict[str, Any] | None = None,
@@ -196,6 +212,7 @@ class ApiClientItems(ApiClientBase):
             "POST", self._path("api", "items", "batch", "update"), json=body or {}
         )
 
+    @reads_on_post
     def batch_get_items(
         self,
         body: dict[str, Any] | None = None,
@@ -205,6 +222,7 @@ class ApiClientItems(ApiClientBase):
             "POST", self._path("api", "items", "batch", "get"), json=body or {}
         )
 
+    @destructive_operation
     def batch_quickmatch_items(
         self,
         body: dict[str, Any] | None = None,
@@ -214,6 +232,7 @@ class ApiClientItems(ApiClientBase):
             "POST", self._path("api", "items", "batch", "quickmatch"), json=body or {}
         )
 
+    @destructive_operation
     def batch_scan_items(
         self,
         body: dict[str, Any] | None = None,

@@ -1,5 +1,7 @@
 from typing import Any
 
+from scion_sdk.mcp.destructive import destructive_operation
+
 from .api_client_base import ApiClientBase
 
 
@@ -12,6 +14,7 @@ class ApiClientMetadata(ApiClientBase):
         """List every tag in use."""
         return self.request("GET", self._path("api", "tags"))
 
+    @destructive_operation
     def rename_tag(
         self,
         body: dict[str, Any] | None = None,
@@ -21,6 +24,7 @@ class ApiClientMetadata(ApiClientBase):
             "POST", self._path("api", "tags", "rename"), json=body or {}
         )
 
+    @destructive_operation
     def delete_tag(
         self,
         tag: str,
@@ -34,6 +38,7 @@ class ApiClientMetadata(ApiClientBase):
         """List every genre in use."""
         return self.request("GET", self._path("api", "genres"))
 
+    @destructive_operation
     def rename_genre(
         self,
         body: dict[str, Any] | None = None,
@@ -43,6 +48,7 @@ class ApiClientMetadata(ApiClientBase):
             "POST", self._path("api", "genres", "rename"), json=body or {}
         )
 
+    @destructive_operation
     def delete_genre(
         self,
         genre: str,

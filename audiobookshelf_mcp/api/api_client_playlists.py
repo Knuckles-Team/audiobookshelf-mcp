@@ -1,5 +1,7 @@
 from typing import Any
 
+from scion_sdk.mcp.destructive import destructive_operation
+
 from .api_client_base import ApiClientBase
 
 
@@ -12,6 +14,7 @@ class ApiClientPlaylists(ApiClientBase):
         """List the current user's playlists."""
         return self.request("GET", self._path("api", "playlists"))
 
+    @destructive_operation
     def create_playlist(
         self,
         body: dict[str, Any] | None = None,
@@ -26,6 +29,7 @@ class ApiClientPlaylists(ApiClientBase):
         """Get a playlist."""
         return self.request("GET", self._path("api", "playlists", id))
 
+    @destructive_operation
     def update_playlist(
         self,
         id: str,
@@ -36,6 +40,7 @@ class ApiClientPlaylists(ApiClientBase):
             "PATCH", self._path("api", "playlists", id), json=body or {}
         )
 
+    @destructive_operation
     def delete_playlist(
         self,
         id: str,
@@ -43,6 +48,7 @@ class ApiClientPlaylists(ApiClientBase):
         """Delete a playlist."""
         return self.request("DELETE", self._path("api", "playlists", id))
 
+    @destructive_operation
     def add_item_to_playlist(
         self,
         id: str,
@@ -53,6 +59,7 @@ class ApiClientPlaylists(ApiClientBase):
             "POST", self._path("api", "playlists", id, "item"), json=body or {}
         )
 
+    @destructive_operation
     def remove_item_from_playlist(
         self,
         id: str,
@@ -63,6 +70,7 @@ class ApiClientPlaylists(ApiClientBase):
             "DELETE", self._path("api", "playlists", id, "item", library_item_id)
         )
 
+    @destructive_operation
     def batch_add_items_to_playlist(
         self,
         id: str,
@@ -73,6 +81,7 @@ class ApiClientPlaylists(ApiClientBase):
             "POST", self._path("api", "playlists", id, "batch", "add"), json=body or {}
         )
 
+    @destructive_operation
     def batch_remove_items_from_playlist(
         self,
         id: str,
@@ -85,6 +94,7 @@ class ApiClientPlaylists(ApiClientBase):
             json=body or {},
         )
 
+    @destructive_operation
     def create_playlist_from_collection(
         self,
         collection_id: str,

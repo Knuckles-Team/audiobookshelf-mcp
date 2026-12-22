@@ -1,6 +1,9 @@
 from typing import Any
 
+from scion_sdk.mcp.destructive import destructive_operation
+
 from .api_client_base import ApiClientBase
+from .effects import changes_on_get
 
 
 class ApiClientLibrariesExtra(ApiClientBase):
@@ -95,6 +98,7 @@ class ApiClientLibrariesExtra(ApiClientBase):
             or None,
         )
 
+    @destructive_operation
     def scan_library(
         self,
         id: str,
@@ -107,6 +111,7 @@ class ApiClientLibrariesExtra(ApiClientBase):
             params={k: v for k, v in {"force": force}.items() if v is not None} or None,
         )
 
+    @changes_on_get
     def match_all_library_items(
         self,
         id: str,
@@ -114,6 +119,7 @@ class ApiClientLibrariesExtra(ApiClientBase):
         """Quick match every item of a library."""
         return self.request("GET", self._path("api", "libraries", id, "matchall"))
 
+    @destructive_operation
     def order_libraries(
         self,
         body: dict[str, Any] | None = None,
@@ -158,6 +164,7 @@ class ApiClientLibrariesExtra(ApiClientBase):
         """Export a podcast library as OPML."""
         return self.request("GET", self._path("api", "libraries", id, "opml"))
 
+    @destructive_operation
     def remove_library_items_with_issues(
         self,
         id: str,

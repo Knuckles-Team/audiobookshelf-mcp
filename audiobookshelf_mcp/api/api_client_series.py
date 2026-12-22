@@ -1,5 +1,7 @@
 from typing import Any
 
+from scion_sdk.mcp.destructive import destructive_operation
+
 from .api_client_base import ApiClientBase
 
 
@@ -12,6 +14,7 @@ class ApiClientSeries(ApiClientBase):
             "GET", self._path("api", "series", id), params=params or None
         )
 
+    @destructive_operation
     def update_series(self, id: str, **body: Any) -> dict[str, Any]:
         """Update a series by id."""
         return self.request("PATCH", self._path("api", "series", id), json=body)
