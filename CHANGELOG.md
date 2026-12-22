@@ -5,6 +5,19 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+## [2.4.1] - 2026-12-22
+
+### Security
+- Every tool that changes data or sends something is served as destructive, whatever HTTP method the server uses for it. Every other tool is served as a read.
+
+### Changed
+- The wheel installs only the package `audiobookshelf_mcp`.
+- Require scion-sdk 0.17.1.
+
+This number is above 2.4.0. That version, published in November, held older code.
+
 ## [2.3.10] - 2026-12-03
 
 ### Changed
@@ -38,7 +51,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 - Requires `agent-connector-sdk>=0.4.1`; data sources are declared in code (`connector_sources`).
 
-## [Unreleased]
+## [0.1.0] - 2026-06-22
 
 ### Changed
 
@@ -60,8 +73,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   runtime-resolved credentials, and mandatory AgentConfig TLS profiles.
 - Removed deployment-specific source, secret, certificate, and filesystem state from
   the packaged connector contract and hardened the non-root container examples.
-
-## [0.1.0] - 2026-06-22
 
 ### Added
 - Initial release.
