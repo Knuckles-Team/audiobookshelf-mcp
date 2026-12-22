@@ -1,6 +1,9 @@
 from typing import Any
 
+from scion_sdk.mcp.destructive import destructive_operation
+
 from .api_client_base import ApiClientBase
+from .effects import changes_on_get
 
 
 class ApiClientMe(ApiClientBase):
@@ -59,6 +62,7 @@ class ApiClientMe(ApiClientBase):
         """Get the authenticated user's stats for a year."""
         return self.request("GET", self._path("api", "me", "stats", "year", year))
 
+    @destructive_operation
     def update_my_progress(
         self,
         library_item_id: str,
@@ -71,6 +75,7 @@ class ApiClientMe(ApiClientBase):
             json=body or {},
         )
 
+    @destructive_operation
     def update_my_episode_progress(
         self,
         library_item_id: str,
@@ -84,6 +89,7 @@ class ApiClientMe(ApiClientBase):
             json=body or {},
         )
 
+    @destructive_operation
     def delete_my_progress(
         self,
         progress_id: str,
@@ -91,6 +97,7 @@ class ApiClientMe(ApiClientBase):
         """Remove a media progress entry."""
         return self.request("DELETE", self._path("api", "me", "progress", progress_id))
 
+    @destructive_operation
     def batch_update_my_progress(
         self,
         body: dict[str, Any] | None = None,
@@ -102,6 +109,7 @@ class ApiClientMe(ApiClientBase):
             json=body or {},
         )
 
+    @destructive_operation
     def create_my_bookmark(
         self,
         library_item_id: str,
@@ -114,6 +122,7 @@ class ApiClientMe(ApiClientBase):
             json=body or {},
         )
 
+    @destructive_operation
     def update_my_bookmark(
         self,
         library_item_id: str,
@@ -126,6 +135,7 @@ class ApiClientMe(ApiClientBase):
             json=body or {},
         )
 
+    @destructive_operation
     def delete_my_bookmark(
         self,
         library_item_id: str,
@@ -136,6 +146,7 @@ class ApiClientMe(ApiClientBase):
             "DELETE", self._path("api", "me", "item", library_item_id, "bookmark", time)
         )
 
+    @destructive_operation
     def change_my_password(
         self,
         body: dict[str, Any] | None = None,
@@ -145,6 +156,7 @@ class ApiClientMe(ApiClientBase):
             "PATCH", self._path("api", "me", "password"), json=body or {}
         )
 
+    @changes_on_get
     def remove_item_from_continue_listening(
         self,
         progress_id: str,
@@ -157,6 +169,7 @@ class ApiClientMe(ApiClientBase):
             ),
         )
 
+    @changes_on_get
     def remove_series_from_continue_listening(
         self,
         series_id: str,
@@ -169,6 +182,7 @@ class ApiClientMe(ApiClientBase):
             ),
         )
 
+    @destructive_operation
     def sync_local_progress(
         self,
         body: dict[str, Any] | None = None,

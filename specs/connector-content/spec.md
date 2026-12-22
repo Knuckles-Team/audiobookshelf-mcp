@@ -12,6 +12,10 @@ The `audiobookshelf-mcp` server serves its packaged skills, prompts and ontology
 
 The specs of this repository were read; none owns this capability. This spec states it for this connector only.
 
+## Overlap check
+
+Considered: the other connectors that hold books, media or podcasts of their own system. None of them serves Audiobookshelf, whose API, users and identifiers are its own, so this connector does.
+
 ## Scope and interfaces
 
 In scope: the rows of [requirements.md](requirements.md). Out of scope: the SDK modules and the engine, which own the shared capabilities.

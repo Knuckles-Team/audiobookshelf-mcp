@@ -1,5 +1,7 @@
 from typing import Any
 
+from scion_sdk.mcp.destructive import destructive_operation
+
 from .api_client_base import ApiClientBase
 
 
@@ -45,6 +47,7 @@ class ApiClientSessions(ApiClientBase):
         """Get a playback session."""
         return self.request("GET", self._path("api", "session", id))
 
+    @destructive_operation
     def sync_session(
         self,
         id: str,
@@ -55,6 +58,7 @@ class ApiClientSessions(ApiClientBase):
             "POST", self._path("api", "session", id, "sync"), json=body or {}
         )
 
+    @destructive_operation
     def close_session(
         self,
         id: str,
@@ -65,6 +69,7 @@ class ApiClientSessions(ApiClientBase):
             "POST", self._path("api", "session", id, "close"), json=body or {}
         )
 
+    @destructive_operation
     def delete_session(
         self,
         id: str,
@@ -72,6 +77,7 @@ class ApiClientSessions(ApiClientBase):
         """Delete a listening session."""
         return self.request("DELETE", self._path("api", "sessions", id))
 
+    @destructive_operation
     def batch_delete_sessions(
         self,
         body: dict[str, Any] | None = None,

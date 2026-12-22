@@ -1,5 +1,7 @@
 from typing import Any
 
+from scion_sdk.mcp.destructive import destructive_operation
+
 from .api_client_base import ApiClientBase
 
 
@@ -24,12 +26,14 @@ class ApiClientServer(ApiClientBase):
         """Check the server health."""
         return self.request("GET", self._path("healthcheck"))
 
+    @destructive_operation
     def authorize(
         self,
     ) -> Any:
         """Return the authenticated user and server settings for the token."""
         return self.request("POST", self._path("api", "authorize"))
 
+    @destructive_operation
     def update_server_settings(
         self,
         body: dict[str, Any] | None = None,
@@ -37,6 +41,7 @@ class ApiClientServer(ApiClientBase):
         """Update the server settings."""
         return self.request("PATCH", self._path("api", "settings"), json=body or {})
 
+    @destructive_operation
     def update_sorting_prefixes(
         self,
         body: dict[str, Any] | None = None,
@@ -59,12 +64,14 @@ class ApiClientServer(ApiClientBase):
         """Get recent server log entries."""
         return self.request("GET", self._path("api", "logger-data"))
 
+    @destructive_operation
     def purge_cache(
         self,
     ) -> Any:
         """Purge the server cache."""
         return self.request("POST", self._path("api", "cache", "purge"))
 
+    @destructive_operation
     def purge_items_cache(
         self,
     ) -> Any:
@@ -77,6 +84,7 @@ class ApiClientServer(ApiClientBase):
         """Get the authentication settings."""
         return self.request("GET", self._path("api", "auth-settings"))
 
+    @destructive_operation
     def update_auth_settings(
         self,
         body: dict[str, Any] | None = None,
@@ -92,6 +100,7 @@ class ApiClientServer(ApiClientBase):
         """List the API keys."""
         return self.request("GET", self._path("api", "api-keys"))
 
+    @destructive_operation
     def create_api_key(
         self,
         body: dict[str, Any] | None = None,
@@ -99,6 +108,7 @@ class ApiClientServer(ApiClientBase):
         """Create an API key."""
         return self.request("POST", self._path("api", "api-keys"), json=body or {})
 
+    @destructive_operation
     def update_api_key(
         self,
         id: str,
@@ -107,6 +117,7 @@ class ApiClientServer(ApiClientBase):
         """Update an API key."""
         return self.request("PATCH", self._path("api", "api-keys", id), json=body or {})
 
+    @destructive_operation
     def delete_api_key(
         self,
         id: str,

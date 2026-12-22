@@ -1,5 +1,7 @@
 from typing import Any
 
+from scion_sdk.mcp.destructive import destructive_operation
+
 from .api_client_base import ApiClientBase
 
 
@@ -18,6 +20,7 @@ class ApiClientUsers(ApiClientBase):
             or None,
         )
 
+    @destructive_operation
     def create_user(
         self,
         body: dict[str, Any] | None = None,
@@ -38,6 +41,7 @@ class ApiClientUsers(ApiClientBase):
             or None,
         )
 
+    @destructive_operation
     def update_user(
         self,
         id: str,
@@ -46,6 +50,7 @@ class ApiClientUsers(ApiClientBase):
         """Update a user."""
         return self.request("PATCH", self._path("api", "users", id), json=body or {})
 
+    @destructive_operation
     def delete_user(
         self,
         id: str,

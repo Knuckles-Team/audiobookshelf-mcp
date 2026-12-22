@@ -1,11 +1,14 @@
 from typing import Any
 
+from scion_sdk.mcp.destructive import destructive_operation
+
 from .api_client_base import ApiClientBase
 
 
 class ApiClientTools(ApiClientBase):
     """Audiobookshelf tools operations."""
 
+    @destructive_operation
     def encode_item_m4b(
         self,
         id: str,
@@ -31,6 +34,7 @@ class ApiClientTools(ApiClientBase):
             or None,
         )
 
+    @destructive_operation
     def cancel_item_m4b_encode(
         self,
         id: str,
@@ -40,6 +44,7 @@ class ApiClientTools(ApiClientBase):
             "DELETE", self._path("api", "tools", "item", id, "encode-m4b")
         )
 
+    @destructive_operation
     def embed_item_metadata(
         self,
         id: str,
@@ -61,6 +66,7 @@ class ApiClientTools(ApiClientBase):
             or None,
         )
 
+    @destructive_operation
     def batch_embed_metadata(
         self,
         body: dict[str, Any] | None = None,

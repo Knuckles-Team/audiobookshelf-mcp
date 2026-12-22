@@ -1,5 +1,7 @@
 from typing import Any
 
+from scion_sdk.mcp.destructive import destructive_operation
+
 from .api_client_base import ApiClientBase
 
 
@@ -12,6 +14,7 @@ class ApiClientCollections(ApiClientBase):
         """List collections."""
         return self.request("GET", self._path("api", "collections"))
 
+    @destructive_operation
     def create_collection(
         self,
         body: dict[str, Any] | None = None,
@@ -26,6 +29,7 @@ class ApiClientCollections(ApiClientBase):
         """Get a collection."""
         return self.request("GET", self._path("api", "collections", id))
 
+    @destructive_operation
     def update_collection(
         self,
         id: str,
@@ -36,6 +40,7 @@ class ApiClientCollections(ApiClientBase):
             "PATCH", self._path("api", "collections", id), json=body or {}
         )
 
+    @destructive_operation
     def delete_collection(
         self,
         id: str,
@@ -43,6 +48,7 @@ class ApiClientCollections(ApiClientBase):
         """Delete a collection."""
         return self.request("DELETE", self._path("api", "collections", id))
 
+    @destructive_operation
     def add_book_to_collection(
         self,
         id: str,
@@ -53,6 +59,7 @@ class ApiClientCollections(ApiClientBase):
             "POST", self._path("api", "collections", id, "book"), json=body or {}
         )
 
+    @destructive_operation
     def remove_book_from_collection(
         self,
         id: str,
@@ -63,6 +70,7 @@ class ApiClientCollections(ApiClientBase):
             "DELETE", self._path("api", "collections", id, "book", book_id)
         )
 
+    @destructive_operation
     def batch_add_books_to_collection(
         self,
         id: str,
@@ -75,6 +83,7 @@ class ApiClientCollections(ApiClientBase):
             json=body or {},
         )
 
+    @destructive_operation
     def batch_remove_books_from_collection(
         self,
         id: str,

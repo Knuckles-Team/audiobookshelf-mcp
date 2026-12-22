@@ -1,5 +1,7 @@
 from typing import Any
 
+from scion_sdk.mcp.destructive import destructive_operation
+
 from ..media_link import with_media_link_keys
 from .api_client_base import ApiClientBase
 
@@ -11,6 +13,7 @@ class ApiClientLibraries(ApiClientBase):
         """List all libraries."""
         return self.request("GET", "/api/libraries")
 
+    @destructive_operation
     def create_library(self, body: dict[str, Any] | None = None) -> dict[str, Any]:
         """Create a new library."""
         body = body or {}
@@ -21,10 +24,12 @@ class ApiClientLibraries(ApiClientBase):
         params = {"include": include} if include else None
         return self.request("GET", self._path("api", "libraries", id), params=params)
 
+    @destructive_operation
     def update_library_by_id(self, id: str, **body: Any) -> dict[str, Any]:
         """Update a library by id."""
         return self.request("PATCH", self._path("api", "libraries", id), json=body)
 
+    @destructive_operation
     def delete_library_by_id(self, id: str) -> dict[str, Any]:
         """Delete a library by id."""
         return self.request("DELETE", self._path("api", "libraries", id))
@@ -33,6 +38,7 @@ class ApiClientLibraries(ApiClientBase):
         """Get the authors within a library."""
         return self.request("GET", self._path("api", "libraries", id, "authors"))
 
+    @destructive_operation
     def delete_library_issues(self, id: str) -> dict[str, Any]:
         """Remove all library items that have issues from a library."""
         return self.request("DELETE", self._path("api", "libraries", id, "issues"))
